@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public photo gallery with albums and downloadable photos.">
+  <title>My Photo Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink"><span class="brand-mark">▦</span><span id="siteTitle">My Gallery</span></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">☼</button>
+      <button class="btn btn-outline" id="loginOpen">Admin login</button>
+      <button class="btn btn-primary hidden" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PHOTO COLLECTION</p>
+        <h1 id="pageHeading">Explore the gallery.</h1>
+        <p class="subheading">Browse albums, discover photos and download your favourites.</p>
+      </div>
+      <div class="hero-count"><strong id="photoCount">0</strong><span>photos</span></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="crumbs" id="breadcrumbs"><button class="crumb active" data-home>All photos</button></div>
+      <div class="toolbar-right">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search photos or folders…"></label>
+        <button class="btn btn-primary hidden" id="newFolderBtn">＋ New folder</button>
+        <button class="btn btn-primary hidden" id="uploadBtn">↑ Upload photos</button>
+      </div>
+    </section>
+
+    <section id="folderSection" class="section">
+      <div class="section-heading"><h2>Albums</h2><span id="folderCount" class="muted"></span></div>
+      <div id="folderGrid" class="folder-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2 id="photosHeading">Photos</h2><span id="visibleCount" class="muted"></span></div>
+      <div id="photoGrid" class="photo-grid"></div>
+      <div id="emptyState" class="empty hidden">
+        <div class="empty-icon">▧</div><h3>Nothing here yet</h3>
+        <p>Photos and albums added by the gallery owner will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span id="footerTitle">My Gallery</span><span>Public photo gallery</span></footer>
+
+  <dialog id="loginDialog" class="dialog">
+    <form method="dialog" class="dialog-head"><div><p class="eyebrow">OWNER ACCESS</p><h2>Admin login</h2></div><button class="close-btn" aria-label="Close">×</button></form>
+    <form id="loginForm" class="dialog-body">
+      <label>Email<input type="email" id="email" autocomplete="username" required placeholder="you@example.com"></label>
+      <label>Password<input type="password" id="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <p class="form-note">Create your admin account in the Supabase dashboard first. Public visitors do not need an account.</p>
+      <button class="btn btn-primary full" type="submit">Log in</button>
+      <p id="loginMessage" class="message" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="folderDialog" class="dialog">
+    <form method="dialog" class="dialog-head"><div><p class="eyebrow">ALBUM</p><h2 id="folderDialogTitle">Create folder</h2></div><button class="close-btn" aria-label="Close">×</button></form>
+    <form id="folderForm" class="dialog-body">
+      <label>Folder name<input id="folderName" maxlength="60" required placeholder="e.g. Holidays"></label>
+      <button class="btn btn-primary full" type="submit">Save folder</button>
+      <p id="folderMessage" class="message" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="uploadDialog" class="dialog">
+    <form method="dialog" class="dialog-head"><div><p class="eyebrow">ADD TO COLLECTION</p><h2>Upload photos</h2></div><button class="close-btn" aria-label="Close">×</button></form>
+    <form id="uploadForm" class="dialog-body">
+      <label>Choose folder<select id="uploadFolder"></select></label>
+      <label class="dropzone"><span class="upload-symbol">↑</span><strong>Select image files</strong><span class="muted">JPG, PNG, WebP or GIF · up to 10 MB each</span><input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required></label>
+      <div id="uploadProgress" class="muted"></div>
+      <button class="btn btn-primary full" type="submit">Upload selected photos</button>
+      <p id="uploadMessage" class="message" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="viewerDialog" class="viewer">
+    <div class="viewer-top"><span id="viewerName"></span><button class="close-btn light" id="viewerClose" aria-label="Close">×</button></div>
+    <div class="viewer-image-wrap"><img id="viewerImage" alt=""></div>
+    <div class="viewer-bottom"><a id="downloadLink" class="btn btn-primary" download>↓ Download photo</a><button class="btn btn-outline hidden" id="editPhotoBtn">Rename</button><button class="btn btn-danger hidden" id="deletePhotoBtn">Delete</button></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
